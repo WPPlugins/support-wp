@@ -1,0 +1,4 @@
+/* admin bar icon */
+#wpadminbar > #wp-toolbar > #wp-admin-bar-root-default #wp-admin-bar-support_wp .support-wp-icon { display:inline-block; background-image:url('../images/icon.webp') !important; background-size:100%; background-repeat:no-repeat; background-position:center; width:22px; height:22px; margin-top:2px; }
+#wpadminbar > #wp-toolbar > #wp-admin-bar-root-default #wp-admin-bar-support_wp .support-wp-icon-alert { display:inline-block; background-image:url('../images/alert_icon.webp') !important; background-size:100%; background-repeat:no-repeat; background-position:center; width:22px; height:22px; margin-top:2px; }
+#wpadminbar > #wp-toolbar > #wp-admin-bar-root-default #wp-admin-bar-support_wp .ab-sub-wrapper .ab-item { display:flex; align-items:center; }

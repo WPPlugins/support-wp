@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="%%lang%%">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title data-replace="title">%%title%%</title>
+        <style>
+			* { box-sizing:border-box; }
+			html { margin:0; padding:0; }
+			body { margin:0; padding:0; background:linear-gradient(to right, #111323, #1A2339, #1B2944); color:white; font-size:14px; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif; }
+			.container { display:flex; flex-direction:column; align-items:stretch; max-width:1250px; margin:0 auto; padding:20px; height:100%; }
+			.container .text-group { order:2; display:flex; flex-direction:column; }
+			.container .text-group .text { display:flex; flex-direction:column; justify-content:center; flex:1; }
+			.container .text-group .text h1 { font-size:32px; }
+			.container .text-group .text p.text-block { font-size:18px; }
+			.container .text-group .countdown-group { display:flex; align-items:flex-start; gap:10px; }
+			.container .text-group .countdown-group > div { text-align:center; }
+			.container .text-group .countdown-group > div p.countdown { margin:0; font-size:55px; text-align:center; }
+			.container .text-group .countdown-group > div p.labels { text-align:center; }
+			.container .text-group .copyright { margin-top:100px; }
+			.container .text-group .copyright a { color:inherit; }
+			.container .image { order:1; display:flex; justify-content:center; align-items:center; }
+			.container .image img { cursor:pointer; display:inline-block; max-width:60%; height:auto; animation:wobble 2s infinite ease-in-out;  transition:transform 1s ease-in-out; }
+			.container .image img.clicked { animation:spinCounterclockwise 0.3s linear 6; }
+			.container .image img.wobble { animation:wobble 2s infinite ease-in-out;  }
+
+			@media (min-width:768px)
+			{
+				html, body { height:100%; }
+				.container { flex-direction:row; }
+				.container .text-group { order:1; width:600px; }
+				.container .text-group .text h1 { font-size:38px; }
+				.container .text-group .text p.text-block { font-size:22px; }
+				.container .text-group .copyright { margin-top:0px; }
+				.container .image { order:2; flex:1; }
+			}
+
+			@keyframes wobble {
+				0%, 100% { transform:rotate(0deg) scale(1); } 25% { transform:rotate(-10deg) scale(1.05); } 75% { transform:rotate(10deg) scale(1.05); }
+			}
+
+			@keyframes spinCounterclockwise {
+				100% { transform:rotate(-360deg);  }
+			}
+		</style>
+	</head>
+    <body>
+        <div class="container">
+            <div class="text-group">
+                <div class="text">
+                    <h1 data-replace="heading1">%%heading1%%</h1>
+                    <p data-replace="heading2" class="text-block">%%heading2%%</p>
+                    <div class="countdown-group" id="countdown-wrapper">
+                        <div>
+                            <p class="countdown" id="minutes"></p>
+                            <p class="labels" data-replace="minutes">%%minutes%%</p>
+                        </div>
+                        <div>
+                            <p class="countdown">:</p> 
+                        </div>
+                        <div>
+                            <p class="countdown" id="seconds"></p>
+                            <p class="labels" data-replace="seconds">%%seconds%%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="copyright"><p>%%copyright%%</p></div>
+            </div>
+            <div class="image">
+                <img src="%%wapuu%%" alt="%%wapuu_alt%%">
+            </div>
+        </div>
+        <script>
+			// textchanges based on browser language
+			let lang = navigator.language.slice(0,2);
+			const domain = window.location.hostname;
+
+			const translations = {
+				de: {
+					title: 'Geplante Wartungsarbeiten',
+					heading1: 'Wir führen derzeit planmässige Wartungsarbeiten durch. Fast geschafft...',
+					heading2: 'Wir verbessern aktuell die Seite von ' + domain + '. Wir sind in wenigen Minuten wieder mit einer neuen und stabilen Version zurück.',
+					minutes: 'Minuten',
+					seconds: 'Sekunden',
+				},
+				fr: {
+					title: 'Maintenance programmée',
+					heading1: 'Nous effectuons actuellement une maintenance programmée. Presque terminé...',
+					heading2: 'Nous améliorons actuellement le site web ' + domain + '. Nous serons de retour dans quelques minutes avec une version nouvelle et stable.',
+					minutes: 'Minutes',
+					seconds: 'Secondes'
+				},
+				it: {
+					title: 'Manutenzione programmata',
+					heading1: 'Stiamo eseguendo una manutenzione programmata. Quasi finito...',
+					heading2: 'Stiamo migliorando il sito web ' + domain + '. Torneremo tra pochi minuti con una versione nuova e stabile.',
+					minutes: 'Minuti',
+					seconds: 'Secondi'
+				},
+				es: {
+					title: 'Mantenimiento programado',
+					heading1: 'Estamos realizando un mantenimiento programado. Casi listo...',
+					heading2: 'Estamos mejorando el sitio web ' + domain + '. Volveremos en unos minutos con una versión nueva y estable.',
+					minutes: 'Minutos',
+					seconds: 'Segundos'
+				},
+				pt: {
+					title: 'Manutenção programada',
+					heading1: 'Estamos realizando uma manutenção programada. Quase pronto...',
+					heading2: 'Estamos melhorando o site ' + domain + '. Voltaremos em alguns minutos com uma nova versão estável.',
+					minutes: 'Minutos',
+					seconds: 'Segundos'
+				}
+			};
+
+			if(translations.hasOwnProperty(lang))
+			{
+				document.documentElement.lang = lang;
+				document.title = translations[lang].title
+
+				document.querySelectorAll('[data-replace]').forEach(el => {
+					const key = el.getAttribute('data-replace');
+					if(translations[lang][key]) {
+						el.textContent = translations[lang][key];
+					}
+				});
+			}
+
+			// set site name by JS
+			const siteNameElement = document.getElementById('site-name');
+			if (siteNameElement) {
+				siteNameElement.textContent = domain;
+			}
+
+			// countdown
+			let minutesElement = document.getElementById('minutes');
+			let secondsElement = document.getElementById('seconds');
+			
+			function setCookie(name, value, days) {
+				let expires = "";
+				if (days) {
+					let date = new Date();
+					date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+					expires = "; expires=" + date.toUTCString();
+				}
+				document.cookie = name + "=" + (value || "") + expires + "; path=/";
+			}
+
+			function getCookie(name) {
+				let nameEQ = name + "=";
+				let ca = document.cookie.split(';');
+				for (let i = 0; i < ca.length; i++) {
+					let c = ca[i].trim();
+					if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+				}
+				return null;
+			}
+
+			let minutes = parseInt(getCookie('minutes')) || 3;
+			let seconds = parseInt(getCookie('seconds')) || 43;
+			setCookie('minutes', minutes, 7);
+			setCookie('seconds', seconds, 7);
+
+			function updateCountdown() {
+				// Reload the page when countdown reaches zero
+				if (seconds === 0 && minutes === 0) {
+					window.location.reload();
+				} else if (seconds === 0) {
+					minutes -= 1;
+					seconds = 59;
+				} else {
+					seconds -= 1;
+				}
+
+				setCookie('minutes', minutes, 7);
+				setCookie('seconds', seconds, 7);
+				if (minutesElement && secondsElement) {
+					minutesElement.textContent = minutes.toString().padStart(2, '0');
+					secondsElement.textContent = seconds.toString().padStart(2, '0');
+				}
+			}
+
+			setInterval(updateCountdown, 1000);
+
+			// rotate wapuu on click
+			let imageElement = document.querySelector('.image img');
+			let isSpinning = false;
+
+			imageElement.addEventListener('click', function () {
+				if (isSpinning) { return;  }
+				isSpinning = true;
+
+				imageElement.classList.remove('wobble');
+				imageElement.classList.add('clicked');
+
+				setTimeout(() => {
+					imageElement.classList.remove('clicked');
+					imageElement.classList.add('wobble'); 
+					isSpinning = false;
+				}, 1800); 
+			});
+
+			imageElement.classList.add('wobble');
+		</script>
+    </body>
+</html>
